@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Санта, свій чи чужий?</title>
-<meta name="claude:search" content="Різдвяна аркада українською: Санта летить навколо світу й скидає подарунки на дахи. Гравець веде сани пальцем, тапає, щоб кинути подарунок, відповідає ППО на пароль і ухиляється від банки помідорів. Упряжку веде лисичка, яка каже «Ой!». У фіналі під ялинкою співає хор колядників. Мальований нічний світ з одинадцятьма зупинками, від Лапландії до Карпат, Львова, Одеси, Харкова й Києва. Christmas Santa side-scroller game, sleigh flying gift drop.">
+<meta name="claude:search" content="Різдвяна аркада українською: Санта летить навколо світу й скидає подарунки на дахи. Гравець веде сани пальцем, тапає, щоб кинути подарунок, відповідає ППО на пароль і ухиляється від банки помідорів. На болоті сані воюють із жабою-диктатором: пропагандистська вежа, завод дронів і склад ракет вибухають бавовною. Упряжку веде лисичка, яка каже «Ой!». У фіналі під ялинкою співає хор колядників. Мальований нічний світ з одинадцятьма зупинками, від Лапландії до Карпат, Львова, Одеси, Харкова й Києва. Christmas Santa side-scroller game, sleigh flying gift drop.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Unbounded:wght@800&display=swap">
 <style>
 :root{color-scheme:dark;--night:#14204f;--snow:#fff8ec;--red:#d9283b;--gold:#ffc93c;--ink:#1b1a3a}
@@ -39,7 +39,7 @@ button.soft{background:var(--snow);color:var(--ink);box-shadow:0 5px 0 #cdbfa6}
 <div id="hud" hidden>
   <div id="top"><div id="place"></div>
     <span aria-label="Подарунки"><svg viewBox="0 0 24 24"><path fill="#d9283b" d="M3 10h18v12H3z"/><path fill="#ff5a5f" d="M2 6h20v5H2z"/><path fill="#ffc93c" d="M10 6h4v16h-4zM12 6C8 6 5 1 9 1c2 0 3 3 3 5 0-2 1-5 3-5 4 0 1 5-3 5z"/></svg><b id="n1">0</b></span>
-    <span aria-label="Вугілля"><svg viewBox="0 0 24 24"><path fill="#23232e" stroke="#9a9ab0" d="M3 14 7 6l8-3 6 7-2 9-9 3z"/><path fill="#50505f" d="m7 6 8-3-3 7z"/></svg><b id="n2">0</b></span>
+    <span aria-label="Бавовна"><svg viewBox="0 0 24 24"><path stroke="#7fa04f" stroke-width="2.5" d="M12 23v-7"/><g fill="#fff"><circle cx="7" cy="12" r="5"/><circle cx="17" cy="12" r="5"/><circle cx="12" cy="7" r="5.500"/><circle cx="12" cy="13" r="4.500"/></g></svg><b id="n2">0</b></span>
     <button id="snd" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path fill="#fff" d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/></svg></button>
   </div>
   <div id="route"></div>
@@ -50,7 +50,7 @@ button.soft{background:var(--snow);color:var(--ink);box-shadow:0 5px 0 #cdbfa6}
 <style>
 .sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:520px;padding:0 20px 28px;display:grid;gap:14px;text-align:center;z-index:3}
 .sheet p{margin:0;text-shadow:0 1px 5px #0009}
-#start{max-width:none;padding-top:90px;justify-items:center;background:linear-gradient(#14204f00,#14204fee 28%,#14204f)}#start>*{max-width:480px}#go{width:100%}
+#start{max-width:none;padding-top:90px;justify-items:center;background:linear-gradient(#14204f00,#14204fee 28%,#14204f)}#start>*{max-width:480px}#go{width:100%}#tst{background:none;box-shadow:none;min-height:44px;padding:4px 12px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 #opts button.soft,button#copy{background:var(--gold);box-shadow:0 5px 0 #c48f12}
 #pass,#end{background:var(--snow);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 20px 26px}
 #pass p,#end p{text-shadow:none}
@@ -67,6 +67,7 @@ button.soft{background:var(--snow);color:var(--ink);box-shadow:0 5px 0 #cdbfa6}
   <h1>Санта, свій чи чужий?</h1>
   <p>Одинадцять зупинок, один мішок. Тягни пальцем, щоб летіти. Тапни, коли над дахом з’явиться стрілка, і подарунок влучить. Лови зірки: вони збирають колядників у Київ.</p>
   <button id="go">Полетіли!</button>
+  <button id="tst">Перевірити звук</button>
 </section>
 <section class="sheet" id="pass" role="dialog" aria-labelledby="pq" hidden>
   <h2>ППО на зв’язку!</h2>
@@ -94,7 +95,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],lerp=
 const ST=[
  {id:'lap',name:'Лапландія',t:11,sky:['#14204f','#3f8f9f'],hill:'#2c5f7c',land:'#eaf6ff',snow:1,say:'Старт! Мішок повний, олені поснідали'},
  {id:'tok',name:'Токіо',t:11,sky:['#46286e','#ff8f8a'],hill:'#8a4a7e',land:'#ffe3e6',snow:1,say:'Тут уже світає. Швиденько!'},
- {id:'rus',name:'росія',t:14,sky:['#3a3d40','#7b8074'],hill:'#565b50',land:'#5d6248',say:'Список нечемних. За диктатуру тільки вугілля'},
+ {id:'rus',name:'росія',t:20,sky:['#3a3d40','#7b8074'],hill:'#565b50',land:'#5d6248',say:'Список нечемних! Тримай палець: буде бавовна'},
  {id:'cai',name:'Каїр',t:11,sky:['#1d2a6b','#ffb25e'],hill:'#c77d45',land:'#f1c27a',say:'Димарів нема. Кидаємо просто на дах'},
  {id:'par',name:'Париж',t:11,sky:['#22265f','#c98bb9'],hill:'#5e4f8c',land:'#f3ecff',snow:1,say:'Пахне круасанами. Олені гальмують'},
  {id:'nyc',name:'Нью-Йорк',t:11,sky:['#0f1a44','#4d6cc0'],hill:'#27397a',land:'#e8eefc',snow:1,say:'Місто не спить, тож кидаємо тихенько'},
@@ -118,14 +119,23 @@ const sky=Array.from({length:50},()=>({x:Math.random(),y:Math.random()*.55,r:rnd
 /* ---------- звук: «Щедрик» Леонтовича, 1916 ---------- */
 let ac,mg,mute=false,nextT=0,bar=0;
 const tone=(m,at,d,v,type='triangle')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.01);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(mg);o.start(at);o.stop(at+d+.05)};
-const audio=()=>{try{if(!ac){ac=new (window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination)}ac.resume();mg.gain.value=mute?0:.5;nextT=Math.max(nextT,ac.currentTime+.1)}catch{}};
+const wav=()=>{const k=800,b=new Uint8Array(44+k).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((q,i)=>b[o+i]=q.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+k,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,k,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+let keep,noise;
+/* На iPhone беззвучний режим глушить Web Audio, тому просимо режим відтворення і тримаємо тихий медіаелемент */
+const audio=()=>{try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  ac=new (window.AudioContext||webkitAudioContext)();mg=ac.createGain();const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;mg.connect(cp).connect(ac.destination);
+  noise=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  keep=new Audio(wav());keep.loop=true}
+  if(ac.state!=='running')ac.resume().catch(()=>{});if(!mute&&keep.paused)keep.play().catch(()=>{});mg.gain.value=mute?0:1.300}catch{}};
+for(const e of['pointerup','touchend','click'])addEventListener(e,()=>{if(ac&&(ac.state!=='running'||keep.paused))audio()},true);
+const boom=(v=.5,d=.45,fr=700)=>{if(!ac||ac.state!=='running')return;const a=ac.currentTime,b=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain(),o=ac.createOscillator(),h=ac.createGain();b.buffer=noise;l.type='lowpass';l.frequency.setValueAtTime(fr,a);l.frequency.exponentialRampToValueAtTime(80,a+d);g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.001,a+d);b.connect(l).connect(g).connect(mg);b.start(a);b.stop(a+d);o.frequency.setValueAtTime(150,a);o.frequency.exponentialRampToValueAtTime(38,a+d);h.gain.setValueAtTime(v,a);h.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(h).connect(mg);o.start(a);o.stop(a+d)};
 const music=()=>{if(!ac||ac.state!=='running'||mode==='menu')return;if(nextT<ac.currentTime)nextT=ac.currentTime+.05;
- while(nextT<ac.currentTime+.4){const q=.36,b=bar%16,up=b>=8&&b<12?4:0,rus=ST[si].id==='rus'&&mode==='play',o=rus?-24:0;
-  [[70,0,1],[69,1,.5],[70,1.5,.5],[67,2,1]].forEach(([m,p,d])=>{const u=up?(m===70?74:m===69?72:70):m;tone(u+o+(rus?0:12),nextT+p*q,d*q*2.2,.13,rus?'sawtooth':'triangle');if(!rus)tone(u,nextT+p*q,d*q*1.6,.05)});
+ while(nextT<ac.currentTime+.4){const rush=ST[si].id==='rus'&&mode==='play',q=rush?.23:.36,b=bar%16,up=b>=8&&b<12?4:0,rus=rush,o=rus?-12:0;if(rus)for(let k=0;k<6;k++)tone([31,31,43,31,31,41][k]+(b%4>1?-2:0),nextT+k*q/2,q*.6,.16,'square');
+  [[70,0,1],[69,1,.5],[70,1.5,.5],[67,2,1]].forEach(([m,p,d])=>{const u=up?(m===70?74:m===69?72:70):m;tone(u+o+(rus?0:12),nextT+p*q,d*q*2.2,rus?.09:.15,rus?'sawtooth':'triangle');if(!rus)tone(u,nextT+p*q,d*q*1.6,.05)});
   if(mode==='choir'||mode==='end'){const k=crew();[[55,58,62],[53,57,60],[51,55,58],[50,54,57]][b%4].slice(0,Math.ceil(k/3)).forEach(m=>{tone(m+12,nextT,q*3.300,.05,'sawtooth');tone(m+12.080,nextT,q*3.300,.05,'sine')})}
   tone([43,41,39,38][b%4]+(rus?0:12),nextT,q*3,.12,'sine');nextT+=q*3;bar++}};
 const sfx=(...m)=>{if(ac)m.forEach((x,i)=>tone(x,ac.currentTime+i*.07,.25,.16,'square'===x?x:'triangle'))};
-$('snd').onclick=()=>{mute=!mute;$('wave').style.opacity=mute?0:1;audio()};
+$('snd').onclick=()=>{mute=!mute;$('wave').style.opacity=mute?0:1;if(mute&&keep)keep.pause();audio();if(!mute)sfx(72,76,79)};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ---------- малювання ---------- */
@@ -140,7 +150,8 @@ const bubble=(s,x,y)=>{c.font='700 15px Rubik,sans-serif';const w=c.measureText(
 const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return`rgb(${A.map((v,i)=>v+(B[i]-v)*k|0)})`};
 
 function gift(x,y,r,col){at(x,y,1,r,()=>{R(-10,-8,20,18,col,3);R(-12,-11,24,7,'#fff8ec',2);R(-3,-11,6,21,'#ffc93c');C(-5,-14,5,'#ffc93c',3.500);C(5,-14,5,'#ffc93c',3.500)})}
-function coal(x,y,r){at(x,y,1,r,()=>{P([-11,4,-8,-8,3,-12,12,-3,9,8,-3,11],'#1d1d27');P([-8,-8,3,-12,0,-2],'#565669');P([0,-2,12,-3,9,8],'#30303d')})}
+function coal(x,y,r){at(x,y,1,r,()=>{C(0,2,10,'#d9283b');D('M-10 2A10 10 0 0 0 10 2Q0 7-10 2Z','#a31830');C(-3,-2,2.500,'#ff9aa5');R(-4,-12,8,6,'#ffc93c',2);L([0,-12,4,-18],'#fff8ec',2);C(5,-19,3+Math.sin(T*40),'#ffc93c')})}
+const cotton=(x,y,q=1)=>{L([x,y+18*q,x,y],'#5b7a3a',3*q);C(x-7*q,y-2*q,8*q,'#fff');C(x+7*q,y-2*q,8*q,'#fff');C(x,y-9*q,9*q,'#fff');C(x,y,7*q,'#eef1f7');P([x-8*q,y+5*q,x,y+1*q,x+8*q,y+5*q,x,y+10*q],'#7a5a3a')};
 function deer(x,ph,nose){at(x,Math.sin(ph)*3,.9,0,()=>{const k=Math.sin(ph)*9;
  L([-14,10,-18-k,26,-24-k,34],'#6b3d22',4);L([12,10,18+k,24,26+k,30],'#6b3d22',4);
  L([-10,10,-12+k,26,-18+k,34],'#8a5230',4);L([15,10,20-k,24,28-k,32],'#8a5230',4);
@@ -168,20 +179,28 @@ function santa(x,y,r,ph,s=1){at(x,y,s,r,()=>{
  R(-16,-6,40,6,'#1b1a3a');R(0,-8,9,10,'#ffc93c',2);
  L([14,-20,28,-10,34,-4],'#d9283b',9);C(35,-4,5,'#2f7d4f');
  C(6,-44,13,'#ffd0a8');D('M-8-44Q-10-20 8-18 24-22 20-44 6-36-8-44Z','#fff8ec');C(19,-44,4,'#ff9c86',3.500);C(13,-48,1.900,'#1b1a3a');
- L([10,-39,18,-38],'#fff',5);D('M-8-52Q-4-74 14-68 2-66 20-52Z','#d9283b');D('M-6-56Q-24-72-30-58-18-62-6-50Z','#d9283b');C(-31,-56,6,'#fff8ec');R(-11,-57,34,9,'#fff8ec',5);
+ L([10,-39,18,-38],'#fff',5);if(mode==='play'&&ST[si].id==='rus'){R(4,-52,16,7,'#1b1a3a',2);L([4,-50,-6,-48],'#1b1a3a',2);L([8,-50,11,-50],'#8fb4ff',1.500)}D('M-8-52Q-4-74 14-68 2-66 20-52Z','#d9283b');D('M-6-56Q-24-72-30-58-18-62-6-50Z','#d9283b');C(-31,-56,6,'#fff8ec');R(-11,-57,34,9,'#fff8ec',5);
  // сани з вишивкою
  D('M-58-22Q-50 0-40 2L34 2Q44 0 42-14 54-10 48 8 42 24 26 24L-34 24Q-60 20-58-22Z','#b51c30');D('M-55-4Q-50 8-40 8L46 8 43 14-46 14Q-54 8-55-4Z','#fff8ec');
  for(let i=0;i<10;i++){const u=-42+i*9;P([u-3,11,u,8,u+3,11,u,14],i%2?'#1b1a3a':'#d9283b')}
  L([-30,24,-30,33],'#ffc93c',3);L([22,24,22,33],'#ffc93c',3);L([-52,33,36,33,48,28,50,20],'#ffc93c',4)})}
 
 const win=(x,y,w,h,on,f='#ffd76a')=>{R(x,y,w,h,on?f:'#24305e',2)};
+const tag=(q,x,y)=>{c.font='700 13px Rubik,sans-serif';const w=c.measureText(q).width+12;R(x-w/2,y-13,w,19,'#1b1a3a',4);text(q,x,y+1,13,'#fff')};
+function frog(x,G,b){C(x,G-26,32,'#5f7d3a',26);C(x,G-18,20,'#a8b86a',15);C(x-30,G-6,14,'#4c6630',8);C(x+30,G-6,14,'#4c6630',8);C(x,G-58+b,27,'#6d8d44',19);for(const u of[-14,14]){C(x+u,G-74+b,9,'#6d8d44');C(x+u,G-74+b,5.500,'#fff');C(x+u-1,G-73+b,2.500,'#1b1a3a')}L([x-15,G-50+b,x,G-55+b,x+15,G-50+b],'#33471f',3);P([x-14,G-80+b,x-17,G-98+b,x-6,G-90+b,x,G-101+b,x+6,G-90+b,x+17,G-98+b,x+14,G-80+b],'#d9b23c')}
 function house(o){const w=o.w,h=o.h,x=o.x,y=GY-h,l=x-w/2,on=o.ok;
  const roofSnow=(yy,ww)=>D(`M${x-ww/2} ${yy}q${ww/8}-10 ${ww/4} 0t${ww/4} 0 ${ww/4} 0 ${ww/4} 0v-6H${x-ww/2}z`,'#fff');
  c.globalAlpha=.18;C(x+8,GY+4,w*.62,'#0b1030',8);c.globalAlpha=1;
  switch(o.k){
  case'lap':R(l,y+34,w,h-34,'#8a4b2c');for(let i=0;i<3;i++)R(l,y+46+i*14,w,3,'#6e3820');P([l-12,y+38,x,y,l+w+12,y+38],'#b2333c');P([l-12,y+38,x,y-6,l+w+12,y+38,l+w-2,y+34,x,y+8,l+2,y+34],'#fff');win(x-26,y+48,18,18,on);R(x+6,y+46,18,h-46,'#5b2c18',3);break;
  case'tok':for(let i=0;i<2;i++){const yy=y+12+i*38,ww=w*(.8+i*.2);R(x-ww/2+10,yy+8,ww-20,34,'#fff1e6');for(let j=-1;j<2;j++)win(x+j*18-6,yy+18,12,16,on);D(`M${x-ww/2-8} ${yy+12}Q${x-ww/3} ${yy+4} ${x-ww/4} ${yy-12}H${x+ww/4}Q${x+ww/3} ${yy+4} ${x+ww/2+8} ${yy+12}Z`,i?'#d9414f':'#b92f45')}break;
- case'rus':P([l,GY,l+6,y,l+w-2,y+6,l+w,GY],'#6e7170');P([l+w*.6,y+4,l+w-2,y+6,l+w,GY,l+w*.6,GY],'#5b5e5e');for(let i=0;i<9;i++)R(l+12+i%3*22,y+20+(i/3|0)*26,12,14,'#3b3e40');if(on){coal(x-8,y-6,.3);coal(x+10,y-4,1)}else{D(`M${x-10} ${y}v-24h16v14h12q6 2 4 10z`,'#8b8f8a');R(x-12,y-27,20,6,'#a7aba4',2)}break;
+ case'tv':case'dro':case'rak':
+  if(on){P([l,GY,l+10,GY-12,x-14,GY-7,x,GY-17,x+16,GY-8,l+w-12,GY-14,l+w,GY],'#4a4d4e');cotton(x-20,GY-30,1);cotton(x+16,GY-36,1.300);break}
+  at(o.fl>0&&!calm?rnd(-3,3):0,0,1,0,()=>{
+  if(o.k==='tv'){P([x-30,GY,x-9,y+30,x+9,y+30,x+30,GY],'#7c8080');L([x-22,GY-26,x+16,GY-52],'#5b5e5e',3);L([x+22,GY-26,x-16,GY-52],'#5b5e5e',3);R(x-20,y+16,40,18,'#5b5e5e',4);L([x,y+16,x,y-14],'#d9283b',4);const a=(T*1.500)%1;c.globalAlpha=1-a;c.strokeStyle='#c7e05a';c.lineWidth=3;c.beginPath();c.arc(x,y-14,8+a*30,0,TAU);c.stroke();c.globalAlpha=1;tag('Пропаганда',x,GY-14)}
+  if(o.k==='dro'){R(l,y+34,w,h-34,'#6e7170');for(let i=0;i<3;i++)P([l+i*w/3,y+34,l+i*w/3,y+14,l+(i+1)*w/3,y+34],'#8b8f8a');R(l+w-24,y-10,14,46,'#5b5e5e');for(let i=0;i<3;i++){const a=(T*.6+i/3)%1;c.globalAlpha=.4*(1-a);C(l+w-17-a*22,y-14-a*36,7+a*9,'#2a2c2d')}c.globalAlpha=1;for(let i=0;i<3;i++)R(l+10+i*28,y+46,18,12,'#c7e05a');tag('Завод дронів',x,GY-14)}
+  if(o.k==='rak'){D(`M${l} ${GY}v-46q${w/2} -44 ${w} 0v46z`,'#5f6656');[-24,0,24].forEach(u=>{R(x+u-6,y+18,12,50,'#c9cdc4');P([x+u-6,y+18,x+u,y,x+u+6,y+18],'#d9283b')});R(l+4,GY-42,w-8,42,'#4c5245',4);tag('Склад ракет',x,GY-14)}
+  });if(o.fl>0){c.globalAlpha=.45;C(x,y+20,34,'#fff');c.globalAlpha=1}break;
  case'cai':R(l,y+16,w,h-16,'#e0a55e');R(l+w*.62,y+16,w*.38,h-16,'#c98a48');C(x-w*.12,y+18,w*.26,'#fff1d6');R(l-3,y+16,w+6,8,'#f7cf90');win(x-24,y+42,14,22,on);win(x+2,y+42,14,22,on);L([x-w*.12,y-6,x-w*.12,y-16],'#ffc93c',3);break;
  case'par':R(l,y+30,w,h-30,'#f0dcc4');P([l-4,y+32,l+10,y,l+w-10,y,l+w+4,y+32],'#4c5686');R(l+w-26,y-14,12,18,'#c96f52');for(let i=0;i<6;i++)win(l+12+i%3*24,y+42+(i/3|0)*32,13,20,on);win(x-7,y+9,14,16,on);R(l,GY-16,w,6,'#d9283b');break;
  case'nyc':R(l,y,w,h,'#a8483f');R(l+w*.66,y,w*.34,h,'#8c3833');R(l-3,y-3,w+6,8,'#d8a18c');for(let i=0;i<12;i++)win(l+10+i%3*24,y+16+(i/3|0)*28,13,17,on||(i*7+o.id)%5===0);R(x-14,y-26,24,18,'#7d5a44',2);P([x-17,y-25,x-2,y-38,x+13,y-25],'#5e4232');L([x-11,y-8,x-11,y-2],'#5e4232');L([x+7,y-8,x+7,y-2],'#5e4232');break;
@@ -193,10 +212,14 @@ function house(o){const w=o.w,h=o.h,x=o.x,y=GY-h,l=x-w/2,on=o.ok;
  case'flat':R(l,y,w,h,'#e9dfd0');R(l+w*.7,y,w*.3,h,'#cfc3b3');R(l-3,y-5,w+6,9,'#fff',4);for(let i=0;i<15;i++){const u=l+10+i%3*28,v=y+58+(i/3|0)*32;if(v<GY-20)win(u,v,17,19,on||(i*5+o.id)%4===0)}
   R(l+8,y+8,46,34,'#ffd76a',2);at(l+31,y+34,1,0,()=>{C(0,0,13,'#7a4aa0',14);C(0,-16,10,'#ffd0a8');D('M-13-12Q-14-32 0-31 14-32 13-12 8-22 0-22-8-22-13-12Z','#d9283b');C(-6,-26,2,'#ffc93c');C(5,-27,2,'#ffc93c');C(3,-17,1.500,'#1b1a3a');C(8,-17,1.500,'#1b1a3a');L([10,-4,17,o.threw?-22:-8],'#7a4aa0',6);if(!o.threw)jar(18,-16,0)});R(l+4,y+36,54,18,'#3a7bd5',3);R(l+4,y+42,54,5,'#ffc93c');
   if(o.say>0)bubble(o.hitS?'Ой, це ж Санта!':'Дрон?! Ану киш!',x,y-16);break;
- case'frog':{const b=on?6:0;P([l+4,GY,l+12,y+10,x,y-14,l+w-12,y+10,l+w-4,GY],'#8d6a1d');P([l+18,GY,l+24,y+22,l+w-24,y+22,l+w-18,GY],'#6e2036');C(x,GY-26,32,'#5f7d3a',26);C(x,GY-18,20,'#a8b86a',15);C(x-30,GY-6,14,'#4c6630',8);C(x+30,GY-6,14,'#4c6630',8);C(x,GY-58+b,27,'#6d8d44',19);C(x-14,GY-74+b,9,'#6d8d44');C(x+14,GY-74+b,9,'#6d8d44');C(x-14,GY-74+b,5.500,'#fff');C(x+14,GY-74+b,5.500,'#fff');C(x-15,GY-73+b,2.500,'#1b1a3a');C(x+13,GY-73+b,2.500,'#1b1a3a');L([x-15,GY-50+b,x,GY-55+b,x+15,GY-50+b],'#33471f',3);P([x-14,GY-80+b,x-17,GY-98+b,x-6,GY-90+b,x,GY-101+b,x+6,GY-90+b,x+17,GY-98+b,x+14,GY-80+b],'#d9b23c');if(on)coal(x+3,GY-102+b,.4);bubble(on?'Це не подарунок!':'А де мій подарунок?',x,y-26)}
+case'frog':{
+  if(on){P([l,GY,l+16,GY-16,x-10,GY-8,x+12,GY-20,l+w-14,GY-9,l+w,GY],'#8d6a1d');cotton(x-24,GY-34,1.300);cotton(x+26,GY-30,1.100);const q=o.run||0,fx0=x+q*70,fy=GY-12-Math.abs(Math.sin(q*7))*26;at(fx0,fy,.42,0,()=>frog(0,0,0));if(q<2)bubble('Ква-а-а!',fx0,fy-42);break}
+  P([l+4,GY,l+12,y+10,x,y-14,l+w-12,y+10,l+w-4,GY],'#8d6a1d');P([l+18,GY,l+24,y+22,l+w-24,y+22,l+w-18,GY],'#6e2036');frog(x+(o.fl>0&&!calm?rnd(-3,3):0),GY,o.fl>0?6:0);
+  if(o.fl>0){c.globalAlpha=.35;C(x,GY-60,40,'#fff');c.globalAlpha=1}
+  R(x-46,y-28,92,11,'#1b1a3a',5);R(x-44,y-26,88*Math.max(0,o.hp/o.max),7,'#ff5a6e',3);bubble(o.hp>o.max*.6?'А де мій подарунок?':o.hp>o.max*.3?'Це не подарунок!':'Все йде за планом!',x,y-42)}
  }
- if(on&&o.k!=='rus'&&o.k!=='frog'){const a=(T*1.200+o.id)%1;c.globalAlpha=1-a;heart(x,y-10-a*34,7);c.globalAlpha=1}
- if(o.aim&&!on){const b=Math.sin(T*9)*4,yy=y-(o.k==='frog'?70:o.k==='nyc'?46:22)+b;P([x-13,yy-16,x+13,yy-16,x,yy],'#ffc93c');R(x-5,yy-28,10,13,'#ffc93c')}}
+ if(on&&!o.max){const a=(T*1.200+o.id)%1;c.globalAlpha=1-a;heart(x,y-10-a*34,7);c.globalAlpha=1}
+ if(o.aim&&!on&&!o.max){const b=Math.sin(T*9)*4,yy=y-(o.k==='frog'?70:o.k==='nyc'?46:22)+b;P([x-13,yy-16,x+13,yy-16,x,yy],'#ffc93c');R(x-5,yy-28,10,13,'#ffc93c')}}
 const heart=(x,y,r)=>D(`M${x} ${y+r}C${x-2*r} ${y-r*.3} ${x-r} ${y-r*1.500} ${x} ${y-r*.4}C${x+r} ${y-r*1.500} ${x+2*r} ${y-r*.3} ${x} ${y+r}Z`,'#ff5a6e');
 function jar(x,y,r){at(x,y,1,r,()=>{R(-9,-10,18,23,'#dff1f5',5);R(-8,-6,16,18,'#ffb3a0',4);C(-3,6,5,'#e23b2e');C(4,1,5,'#e23b2e');C(-3,-3,4,'#ef5540');R(-8,-15,16,6,'#ffc93c',2)})}
 
@@ -235,7 +258,7 @@ function choir(){at(W/2,GY-4,1,0,()=>{R(-9,-24,18,28,'#5b2c18');for(let k=0;k<4;
 function tractor(x){at(x,GY+16,1,0,()=>{const r=T*7;R(-28,-52,42,34,'#2f6fd0',5);R(-22,-82,32,34,'#cfe7ff',4);R(-27,-88,42,8,'#ffc93c',3);C(-6,-62,8,'#ffd0a8');R(-15,-74,18,7,'#5b3a22',3);R(14,-46,38,26,'#2f6fd0',5);L([40,-46,40,-66],'#30303d',5);C(42+Math.sin(T*6)*3,-76,7,'#ffffff88');[[-16,-16,20],[40,-10,13]].forEach(([u,v,q])=>{C(u,v,q,'#23232e');C(u,v,q*.5,'#ffc93c');L([u,v,u+Math.cos(r)*q*.8,v+Math.sin(r)*q*.8],'#50505f',3)})})}
 
 const foxAt=()=>{const sc=W<520?.82:1,sx=W*.3-(W<520?18:0);return mode==='menu'?{x:W*.29+172*(W<520?.98:1.500),y:205}:mode==='end'||mode==='choir'?{x:W*.3+172*sc,y:175}:{x:sx+185*sc,y:down&&down.p===2?GY-14:py}};
-function draw(){c.setTransform(S,0,0,S,0,0);const s=ST[si],g=c.createLinearGradient(0,0,0,GY);[0,1].forEach(i=>g.addColorStop(i,mix(skyA[i],s.sky[i],skyMix)));c.fillStyle=g;c.fillRect(0,0,W,H);
+function draw(){c.setTransform(S,0,0,S,0,0);if(shake>0&&!calm)c.translate(rnd(-shake,shake)*.6,rnd(-shake,shake)*.6);const s=ST[si],g=c.createLinearGradient(0,0,0,GY);[0,1].forEach(i=>g.addColorStop(i,mix(skyA[i],s.sky[i],skyMix)));c.fillStyle=g;c.fillRect(-20,-20,W+40,H+40);
  const rus=s.id==='rus';if(!rus){sky.forEach((k,i)=>{c.globalAlpha=.5+.5*Math.sin(T*2+i);C(k.x*W,k.y*GY,k.r,'#fff')});c.globalAlpha=1;C(W*.82,190,30,'#fff3c9');C(W*.82-9,184,6,'#f0dda0');C(W*.82+9,199,4,'#f0dda0')}
  const hill=(k,a,col,base)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,base-Math.sin((x+scroll*k)/90)*a-Math.sin((x+scroll*k)/37)*a*.3);c.lineTo(W+20,H);c.fill()};
  c.globalAlpha=.55;hill(.12,28,s.hill,GY-70);c.globalAlpha=1;
@@ -245,7 +268,7 @@ function draw(){c.setTransform(S,0,0,S,0,0);const s=ST[si],g=c.createLinearGradi
  houses.forEach(house);if(mode==='choir'||mode==='end')choir();
  stars.forEach(o=>at(o.x,o.y+Math.sin(T*3+o.x*.02)*5,1,Math.sin(T*2)*.25,()=>{const p=[];for(let i=0;i<16;i++){const a=i*TAU/16,r=i%2?6:15;p.push(Math.cos(a)*r,Math.sin(a)*r)}P(p,'#ffc93c');C(0,0,5,'#d9283b')}));
  gifts.forEach(o=>o.coal?coal(o.x,o.y,o.r):gift(o.x,o.y,o.r,o.col));
- foes.forEach(o=>{if(o.k==='jar')jar(o.x,o.y,o.r);else at(o.x,o.y,1,0,()=>{C(-22,4,20,'#5a5f86',15);C(20,5,22,'#5a5f86',15);C(0,-7,24,'#737aa6',19);C(-8,-1,2.500,'#fff');C(10,-1,2.500,'#fff');L([-12,-7,-4,-5],'#fff',2);L([6,-5,14,-7],'#fff',2);L([-3,8,5,8],'#fff',2);if(Math.sin(T*8+o.x*.01)>0)P([-4,18,8,18,2,28,9,28,-6,46,-1,32,-8,32],'#ffc93c')})});
+ foes.forEach(o=>{if(o.k==='jar')jar(o.x,o.y,o.r);else if(o.k==='lie'){c.font='700 15px Rubik,sans-serif';const w=c.measureText(o.s).width+20;at(o.x,o.y,1,Math.sin(T*5+o.x*.05)*.12,()=>{R(-w/2,-13,w,26,'#c7e05a',10);P([-6,11,6,11,0,21],'#c7e05a');text(o.s,0,5,15,'#1b1a3a')})}else at(o.x,o.y,1,0,()=>{C(-22,4,20,'#5a5f86',15);C(20,5,22,'#5a5f86',15);C(0,-7,24,'#737aa6',19);C(-8,-1,2.500,'#fff');C(10,-1,2.500,'#fff');L([-12,-7,-4,-5],'#fff',2);L([6,-5,14,-7],'#fff',2);L([-3,8,5,8],'#fff',2);if(Math.sin(T*8+o.x*.01)>0)P([-4,18,8,18,2,28,9,28,-6,46,-1,32,-8,32],'#ffc93c')})});
  if(shot){C(shot.x,shot.y,15,'#fff');C(shot.x-4,shot.y+4,8,'#d5e3fa')}
  const sx=W*.3-(W<520?18:0),sc=W<520?.82:1;
  if(mode==='menu')santa(W*.29,215+Math.sin(T*1.600)*9,-.07,T*8,W<520?.98:1.500);
@@ -253,25 +276,32 @@ function draw(){c.setTransform(S,0,0,S,0,0);const s=ST[si],g=c.createLinearGradi
  else if(down&&down.p===2){const x=sx+down.t*2;L([x+170*sc,GY-6,x+215*sc,GY-6],'#6b3d22',3);santa(x,GY-14,Math.sin(T*20)*.015,T*4,sc);tractor(x+243*sc)}
  else if(!(blink>0&&Math.sin(T*40)>0))santa(sx,py,down?down.t*(calm?0:5):clamp((ty-py)*.004,-.2,.2),T*11,sc);
  if(foxT>0){const f=foxAt();bubble('Ой!',f.x+8,f.y-46)}
- fx.forEach(f=>{c.globalAlpha=clamp(f.l*2,0,1);if(f.s)text(f.s,f.x,f.y,19,f.c);else C(f.x,f.y,f.r,f.c)});c.globalAlpha=1;
+ fx.forEach(f=>{c.globalAlpha=clamp(f.l*2,0,1);if(f.ring){c.strokeStyle=f.c;c.lineWidth=14*f.l+1;c.beginPath();c.arc(f.x,f.y,(1-f.l*2)*150+20,0,TAU);c.stroke();return}if(f.s)text(f.s,f.x,f.y,19,f.c);else C(f.x,f.y,f.r,f.c)});c.globalAlpha=1;
+ if(flash>0&&!calm){c.globalAlpha=flash*.45;c.fillStyle='#fff3d0';c.fillRect(-20,-20,W+40,H+40);c.globalAlpha=1}
  if(s.snow)flakes.forEach(f=>C(((f.x*W-scroll*f.r*.15)%W+W)%W,(f.y+T*f.v)%1*H,f.r,'#ffffffcc'));
  if(rus){c.globalAlpha=.25;flakes.forEach(f=>L([f.x*W,(f.y+T*f.v*8)%1*H,f.x*W-3,(f.y+T*f.v*8)%1*H+12],'#c5ccc0',1.500));c.globalAlpha=1}}
 
 /* ---------- гра ---------- */
 const say=(s,d=2.600)=>{$('say').textContent=s;$('say').style.opacity=1;sayT=d};
 const puff=(x,y,col,k=10)=>{for(let i=0;i<k;i++)fx.push({x,y,vx:rnd(-90,90),vy:rnd(-130,20),r:rnd(3,7),l:.7,c:col})};
-const pop=(s,x,y,col='#fff')=>fx.push({s,x:clamp(x,60,W-60),y,vx:0,vy:-45,l:1.100,c:col});
+const pop=(s,x,y,col='#fff')=>fx.push({s,x:clamp(x,12+s.length*5.6,W-12-s.length*5.6),y,vx:0,vy:-45,l:1.100,c:col});
 const hud=()=>{$('n1').textContent=n.gift;$('n2').textContent=n.coal};
-function stage(i){skyA=i?ST[i-1].sky:ST[0].sky;skyMix=0;si=i;t=0;houses=houses.filter(h=>h.x<W+60);spawnD=60;foeT=3;frogDone=false;if(!ST[i].ua)asked=friend=false;jars=0;$('place').textContent=ST[i].name;say(ST[i].say,3.500);$('drop').textContent=ST[i].id==='rus'?'Вугілля':'Подарунок'}
+let fire=false,shake=0,flash=0,combo=0,comboAt=0;
+function blast(h){const big=h.k==='frog',y=GY-h.h*.55,k=big?46:22;combo=T-comboAt<3.500?combo+1:1;comboAt=T;n.coal+=big?5:1;hud();shake=big?20:11;flash=big?.9:.45;boom(big?1:.7,big?1.100:.6,big?1400:900);
+ for(let i=0;i<k;i++){const a=rnd(0,TAU),q=rnd(60,big?380:260);fx.push({x:h.x+rnd(-24,24),y:y+rnd(-24,24),vx:Math.cos(a)*q,vy:Math.sin(a)*q-90,r:rnd(6,big?20:15),l:rnd(.6,1.300),c:pick(['#fff','#fff','#eef1f7','#ffc93c','#ff8a3c'])})}
+ for(let i=0;i<k/2;i++)fx.push({x:h.x,y,vx:rnd(-260,260),vy:rnd(-380,-120),r:rnd(3,6),l:1,c:'#33373a'});
+ fx.push({x:h.x,y,vx:0,vy:0,ring:1,l:.5,c:'#fff'});pop(big?'БАХ! І нема':pick(['Бавовна!','Бах! І нема','Бадабум!','Хлопок? Бавовна!']),h.x,GY-h.h-20,'#ffc93c');if(combo>1)pop('Комбо ×'+combo,W*.5,150,'#fff');
+ if(big){foes=[];say('Трону нема! Жаба втекла в болото',3.200);sfx(67,72,76,79,84)}}
+function stage(i){fire=false;combo=0;skyA=i?ST[i-1].sky:ST[0].sky;skyMix=0;si=i;t=0;houses=houses.filter(h=>h.x<W+60);spawnD=60;foeT=3;frogDone=false;if(!ST[i].ua)asked=friend=false;jars=0;$('place').textContent=ST[i].name;say(ST[i].say,3.500);$('drop').textContent=ST[i].id==='rus'?'Бавовна!':'Подарунок'}
 function begin(i=0,st){audio();n=st||zero();houses=[];gifts=[];foes=[];stars=[];fx=[];shot=down=null;py=ty=290;blink=0;mode='play';$('start').hidden=$('end').hidden=$('pass').hidden=true;$('hud').hidden=$('drop').hidden=false;stage(i);hud()}
-function drop(){if(mode==='choir'){finish();return}if(mode!=='play'||down||cool>0||shot)return;cool=.28;const x=W*.3-(W<520?28:14);gifts.push({x,y:py+22,vy:40,r:0,coal:ST[si].id==='rus',col:pick(['#d9283b','#3a7bd5','#2f9d63','#e8577a'])});sfx(62)}
+function drop(){if(mode==='choir'){finish();return}if(mode!=='play'||down||cool>0||shot)return;cool=ST[si].id==='rus'?.15:.28;const x=W*.3-(W<520?28:14);gifts.push({x,y:py+22,vy:40,r:0,coal:ST[si].id==='rus',col:pick(['#d9283b','#3a7bd5','#2f9d63','#e8577a'])});ST[si].id==='rus'?tone&&ac&&tone(50,ac.currentTime,.09,.12,'square'):sfx(62)}
 let hid=0;
 function spawn(){const id=ST[si].id,left=ST[si].t-t;if(left<1.500)return;let k=id,w=86,h=rnd(80,115);
- if(id==='rus'&&!frogDone&&left<8){k='frog';w=120;h=112;frogDone=true}
- else if(id==='rus')h=rnd(105,130);else if(id==='nyc')h=rnd(110,150);else if(id==='par')h=112;
+ if(id==='rus'&&!frogDone&&left<6){k='frog';w=120;h=112;frogDone=true}
+ else if(id==='rus'){k=['tv','dro','rak'][hid%3];h=k==='tv'?rnd(150,175):k==='dro'?110:100;w=k==='tv'?70:98}else if(id==='nyc')h=rnd(110,150);else if(id==='par')h=112;
  else if(id==='kar'){k='hata';h=98;w=100}else if(id==='lvi')h=rnd(110,140);else if(id==='ode')h=rnd(98,115);
  else if(id==='kha'||id==='ukr'){k=hid%3===2?'flat':id==='kha'?'kha':'kyi';h=k==='flat'?rnd(150,175):rnd(115,140);w=k==='flat'?96:92}
- houses.push({x:W+90,w,h,k,id:hid++,ok:false,say:0});spawnD=w+rnd(105,170);
+ houses.push({x:W+90,w,h,k,id:hid++,ok:false,say:0,...(id==='rus'?{hp:k==='frog'?16:k==='dro'?4:3,max:k==='frog'?16:4,fire:rnd(.3,1)}:{})});spawnD=w+(id==='rus'?rnd(45,85):rnd(105,170));
  if(Math.random()<.4)stars.push({x:W+170,y:rnd(170,370)})}
 function hitDown(who){oy();n.down++;down={p:1,t:0,vy:-120};foes=[];gifts=[];puff(W*.3,py,who==='jar'?'#e23b2e':'#fff',18);sfx(60,55,50,45);say(who==='jar'?'Збито банкою помідорів!':'Влучний сніжок! Санту збито',2.200)}
 function answer(ok){mode='play';$('pass').hidden=true;$('drop').hidden=false;asked=true;if(ok){friend=true;say('Свій! Коридор відкрито, хай щастить!',3);sfx(67,71,74,79)}else shot={x:W*.88,y:GY-10,t:0}}
@@ -280,16 +310,17 @@ let choirT=0;
 function sing(){mode='choir';choirT=13;houses=[];gifts=[];foes=[];stars=[];bar=0;$('place').textContent='Київ співає';$('drop').textContent='Далі';say('Щедрик, щедрик, щедрівочка…',4.500)}
 function finish(){mode='end';$('drop').hidden=$('hud').hidden=true;$('end').hidden=false;const rec=n.gift>best;if(rec){best=n.gift;try{localStorage.setItem('santa-best',best)}catch{}}
  $('et').textContent=n.gift>=50?'Санта-ас!':n.gift>=28?'Різдво врятовано!':'Долетіли, і це головне!';
- $('res').innerHTML=[[n.gift,'подарунки чемним'],[n.coal,'вугілля диктатурі'],[n.down,'збито ППО та бабусею']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+ $('res').innerHTML=[[n.gift,'подарунки чемним'],[n.coal,'бавовна в диктатора'],[n.down,'збито ППО та бабусею']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
  $('ep').textContent=(n.down?'Сани цілі, трактор повернули, Санту нагодували борщем. ':'Жодна банка не влучила. Баба Галя в шоці. ')+(rec?'Це твій рекорд. ':`Рекорд: ${best}. `)+'Тихого неба і веселого Різдва!';
  for(let i=0;i<5;i++)setTimeout(()=>puff(rnd(40,W-40),rnd(90,260),pick(['#ffc93c','#63a8ff','#ff5a6e']),16),i*350);sfx(67,71,74,79,83)}
 
 function step(dt){T+=dt;foxT-=dt;music();if(sayT>0&&(sayT-=dt)<=0)$('say').style.opacity=0;skyMix=Math.min(1,skyMix+dt*.8);
- fx.forEach(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.s)f.vy+=260*dt;f.l-=dt});fx=fx.filter(f=>f.l>0);
+ fx.forEach(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.s&&!f.ring)f.vy+=260*dt;f.l-=dt});fx=fx.filter(f=>f.l>0);
  for(let i=0;i<9;i++)tapS[i]-=dt;if(mode==='menu'||mode==='end'){scroll+=40*dt;return}
  if(mode==='choir'){scroll+=10*dt;choirT-=dt;if(choirT<8&&choirT+dt>=8)say(`У хорі: ${crew()}. Тапай по колядниках!`,4);if(choirT<=0)finish();return}
  if(mode==='ask'){askT-=dt;$('bar').firstChild.style.width=askT/9*100+'%';if(askT<=0)answer(false);return}
- const v=down?(down.p===2?90:60):shot?40:150+si*7,s=ST[si];scroll+=v*dt;cool-=dt;blink-=dt;
+ if(fire&&ST[si].id==='rus')drop();shake=Math.max(0,shake-dt*26);flash=Math.max(0,flash-dt*4);const boss=houses.find(o=>o.k==='frog'&&!o.ok&&o.boss);
+ const v=boss?0:down?(down.p===2?90:60):shot?40:150+si*7,s=ST[si];scroll+=v*dt;cool-=dt;blink-=dt;
  if(keys.ArrowUp)ty-=330*dt;if(keys.ArrowDown)ty+=330*dt;ty=clamp(ty,165,400);
  houses.forEach(o=>{o.x-=v*dt;o.say-=dt});stars.forEach(o=>o.x-=v*dt);houses=houses.filter(o=>o.x>-100);stars=stars.filter(o=>o.x>-30);
  const sx=W*.3-(W<520?18:0);
@@ -297,34 +328,37 @@ function step(dt){T+=dt;foxT-=dt;music();if(sayT>0&&(sayT-=dt)<=0)$('say').style
  if(down){down.t+=dt;if(down.p===1){down.vy+=620*dt;py+=down.vy*dt;if(py>GY-20){puff(sx,GY,'#fff',22);down={p:2,t:0};friend=true;say('Ой, свій! Вибачайте, трактор уже їде',3.600)}}
   else if(down.t>3.800){down=null;py=GY-40;ty=290;blink=1.800;say('Відбуксировано й нагодовано. Летимо далі!');sfx(60,67,72)}return}
  py+=(ty-py)*Math.min(1,dt*9);
- t+=dt;document.querySelectorAll('#route b').forEach((b,i)=>b.style.width=(i<si?100:i>si?0:t/s.t*100)+'%');
+ if(!boss)t+=dt;document.querySelectorAll('#route b').forEach((b,i)=>b.style.width=(i<si?100:i>si?0:t/s.t*100)+'%');
  if(s.ua&&!asked&&t>2.500)return ask();
+ if(boss){boss.bt+=dt;boss.x=lerp(boss.x,W*.3+Math.sin(boss.bt*1.500)*W*.24,Math.min(1,dt*3));if(boss.bt>16){boss.boss=0;boss.gone=1;say('Жаба пірнула в болото. Ще зустрінемось!')}}
  if(t>=s.t)return si<ST.length-1?stage(si+1):sing();
+ if(s.id==='rus')houses.forEach(o=>{o.fl-=dt;if(o.ok){if(o.k==='frog')o.run=(o.run||0)+dt;return}if(o.k==='frog'&&!o.boss&&!o.gone&&o.x<W*.62){o.boss=1;o.bt=0;say('Бос рівня: жаба на троні. Вогонь!',2.500)}if(o.x<W*.95&&!o.gone&&(o.fire-=dt)<=0){o.fire=o.k==='frog'?1.150:o.k==='tv'?2.400:9;if(o.k!=='rak')foes.push({k:'lie',x:o.x,y:GY-o.h-10,s:pick(o.k==='dro'?['дзз','бжж']:['фейк','брехня','маячня']),vx:o.k==='frog'?rnd(-40,40):-20})}});
  if((spawnD-=v*dt)<=0&&(!s.ua||friend))spawn();
- if((foeT-=dt)<=0&&(!s.ua||friend&&s.id!=='ukr')&&s.t-t>2){foeT=rnd(3,4.500);foes.push({k:'cloud',x:W+50,y:rnd(180,390)})}
+ if((foeT-=dt)<=0&&s.id!=='rus'&&(!s.ua||friend&&s.id!=='ukr')&&s.t-t>2){foeT=rnd(3,4.500);foes.push({k:'cloud',x:W+50,y:rnd(180,390)})}
  const gx=W*.3-(W<520?28:14);
  houses.forEach(o=>{const top=GY-o.h,d=Math.max(0,top-py-22),tt=(-40+Math.sqrt(1600+2*560*d))/560;o.aim=!o.ok&&Math.abs(o.x-v*tt-gx)<o.w/2-4;
   if(o.k==='flat'&&!o.threw&&o.x<W*.78&&o.x>sx+60){o.threw=true;o.say=2.200;const x=o.x-17,y=top+12,q=1.250;foes.push({k:'jar',x,y,vx:(sx-x)/q,vy:(py-y-.5*420*q*q)/q,r:0,o});sfx(50,57)}});
  gifts.forEach(o=>{o.vy+=560*dt;o.y+=o.vy*dt;o.r+=dt*2;
-  for(const h of houses)if(!h.ok&&o.y>=GY-h.h&&Math.abs(o.x-h.x)<h.w/2+6){h.ok=o.dead=true;if(o.coal){n.coal++;puff(o.x,o.y,'#30303d');pop(h.k==='frog'?'Точно в трон!':'Вугілля!',h.x,GY-h.h-46,'#fff');sfx(45,40);if(h.k==='frog')say('Закінчиться диктатура, тоді й поговоримо',3.200)}else{n.gift++;puff(o.x,o.y,'#ffc93c');pop(pick(ST[si].yes||['Є!','Дякуємо!','Ура!','Влучно!']),h.x,GY-h.h-34);sfx(72,76,79)}hud();break}
-  if(!o.dead&&o.y>GY+8){o.dead=true;n.miss++;puff(o.x,GY+4,ST[si].land,8)}});
+  for(const h of houses)if(!h.ok&&o.y>=GY-h.h&&Math.abs(o.x-h.x)<h.w/2+6){if(h.max){o.dead=true;h.fl=.12;if(--h.hp>0){puff(o.x,o.y,'#ffc93c',6);boom(.22,.16,1500);shake=Math.max(shake,3);break}h.ok=true;blast(h);break}h.ok=o.dead=true;{n.gift++;puff(o.x,o.y,'#ffc93c');pop(pick(ST[si].yes||['Є!','Дякуємо!','Ура!','Влучно!']),h.x,GY-h.h-34);sfx(72,76,79)}hud();break}
+  if(o.coal&&!o.dead)for(const q of foes)if(q.k==='lie'&&!q.dead&&Math.abs(q.x-o.x)<34&&Math.abs(q.y-o.y)<24){q.dead=o.dead=true;puff(q.x,q.y,'#c7e05a',9);pop('Пук!',q.x,q.y-12);sfx(58,52);break}
+  if(!o.dead&&o.y>GY+8){o.dead=true;n.miss++;puff(o.x,GY+4,ST[si].id==='rus'?'#8a9070':ST[si].land,8)}});
  gifts=gifts.filter(o=>!o.dead);
  stars=stars.filter(o=>{const F=foxAt(),onF=Math.abs(o.x-F.x)<34&&Math.abs(o.y-F.y)<34;if(onF)oy();if(onF||Math.abs(o.x-sx-40)<85&&Math.abs(o.y-py)<44){n.star++;n.gift++;hud();pop(n.star%2===0&&n.star<=12?'+ колядник!':'+1',o.x,o.y-20,'#ffc93c');puff(o.x,o.y,'#ffc93c',8);sfx(79,84);return false}return true});
- for(const o of foes){if(o.k==='jar'){o.vy+=420*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=dt*7}else o.x-=v*1.250*dt;
+ for(const o of foes){if(o.k==='jar'){o.vy+=420*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=dt*7}else if(o.k==='lie'){o.x+=(o.vx-v*.8)*dt;o.y-=78*dt}else o.x-=v*1.250*dt;
   const F=foxAt();if(!o.f&&Math.abs(o.x-F.x)<38&&Math.abs(o.y-F.y)<34){o.f=1;oy();puff(o.x,o.y,o.k==='jar'?'#e23b2e':'#fff');if(o.k==='jar'){o.o.hitS=true;o.o.say=2.500;o.dead=1;say('Лисичка прийняла помідори на себе')}}
   if(blink<=0&&Math.abs(o.x-sx)<46&&Math.abs(o.y-py)<36){if(o.k==='jar'){o.o.hitS=true;o.o.say=3;hitDown('jar');return}blink=1.500;const l=Math.min(2,n.gift);n.gift-=l;hud();pop(l?`−${l}`:'Ой!',sx,py-60,'#ff8f8a');puff(sx,py,'#fff');sfx(48,44)}}
- foes=foes.filter(o=>!o.dead&&o.x>-60&&o.y<GY+20)}
+ foes=foes.filter(o=>!o.dead&&o.x>-60&&o.y<GY+20&&o.y>90)}
 
 /* ---------- керування ---------- */
 const keys={};let pt=null;
-addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}if(e.key===' '&&mode==='play'){e.preventDefault();if(!e.repeat)drop()}});
-addEventListener('keyup',e=>keys[e.key]=0);
-cv.onpointerdown=e=>{if(pt)return;{const F=foxAt(),k=H/innerHeight;if(Math.hypot(e.clientX*k-F.x,e.clientY*k-F.y)<42){if(!ac)audio();oy()}if(mode==='choir')for(let i=0;i<crew();i++){const q=seat(i);if(Math.abs(e.clientX*k-q.x)<30&&e.clientY*k<q.y+6&&e.clientY*k>q.y-92&&tapS[i]<=0){tapS[i]=.35;sfx([67,70,74,79,82,86,79,74,70][i]);pop(i===1?'Ме-е!':'Ля!',q.x,q.y-100,'#ffc93c');break}}}pt={id:e.pointerId,y:e.clientY,ty,m:0,at:performance.now()};try{cv.setPointerCapture(e.pointerId)}catch{}};
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}if(e.key===' '&&mode==='play'){e.preventDefault();if(!e.repeat){fire=true;drop()}}});
+addEventListener('keyup',e=>{keys[e.key]=0;if(e.key===' ')fire=false});addEventListener('blur',()=>fire=false);
+cv.onpointerdown=e=>{if(pt)return;fire=true;{const F=foxAt(),k=H/innerHeight;if(Math.hypot(e.clientX*k-F.x,e.clientY*k-F.y)<42){if(!ac)audio();oy()}if(mode==='choir')for(let i=0;i<crew();i++){const q=seat(i);if(Math.abs(e.clientX*k-q.x)<30&&e.clientY*k<q.y+6&&e.clientY*k>q.y-92&&tapS[i]<=0){tapS[i]=.35;sfx([67,70,74,79,82,86,79,74,70][i]);pop(i===1?'Ме-е!':'Ля!',q.x,q.y-100,'#ffc93c');break}}}pt={id:e.pointerId,y:e.clientY,ty,m:0,at:performance.now()};try{cv.setPointerCapture(e.pointerId)}catch{}};
 cv.onpointermove=e=>{if(!pt||e.pointerId!==pt.id)return;const d=e.clientY-pt.y;pt.m=Math.max(pt.m,Math.abs(d));ty=clamp(pt.ty+d*1.350*H/innerHeight,165,400)};
-cv.onpointerup=cv.onpointercancel=e=>{if(!pt||e.pointerId!==pt.id)return;if(mode==='choir'){pt=null;return}if(e.type==='pointerup'&&pt.m<9&&performance.now()-pt.at<350)drop();pt=null};
-$('drop').onpointerdown=e=>{e.preventDefault();drop()};
-$('go').onclick=()=>begin();$('again').onclick=()=>begin();
-$('copy').onclick=async()=>{const s=`Мій Санта розніс ${n.gift} подарунків, відсипав диктатурі ${n.coal} вуглин, а збивали його ${n.down} раз(и). Тихого неба і веселого Різдва!`;try{await navigator.clipboard.writeText(s);$('copy').textContent='Скопійовано!'}catch{$('ep').textContent=s;$('ep').style.userSelect=$('ep').style.webkitUserSelect='text';$('copy').textContent='Текст вище'}setTimeout(()=>$('copy').textContent='Скопіювати результат',2500)};
+cv.onpointerup=cv.onpointercancel=e=>{if(!pt||e.pointerId!==pt.id)return;fire=false;if(mode==='choir'){pt=null;return}if(e.type==='pointerup'&&pt.m<9&&performance.now()-pt.at<350)drop();pt=null};
+$('drop').onpointerdown=e=>{e.preventDefault();try{$('drop').setPointerCapture(e.pointerId)}catch{}fire=mode==='play';drop()};$('drop').onpointerup=$('drop').onpointercancel=()=>fire=false;$('drop').oncontextmenu=e=>e.preventDefault();
+$('go').onclick=()=>begin();$('tst').onclick=()=>{audio();setTimeout(()=>{const ok=ac&&ac.state==='running';sfx(67,71,74,79,83);$('tst').textContent=ok?'Дзвіночки грають. Не чути? Перевір гучність і навушники':'Браузер ще блокує звук. Тапни ще раз'},250)};$('again').onclick=()=>begin();
+$('copy').onclick=async()=>{const s=`Мій Санта розніс ${n.gift} подарунків, влаштував диктатору бавовну (${n.coal}), а збивали його ${n.down} раз(и). Тихого неба і веселого Різдва!`;try{await navigator.clipboard.writeText(s);$('copy').textContent='Скопійовано!'}catch{$('ep').textContent=s;$('ep').style.userSelect=$('ep').style.webkitUserSelect='text';$('copy').textContent='Текст вище'}setTimeout(()=>$('copy').textContent='Скопіювати результат',2500)};
 let last=0;const loop=ts=>{const dt=Math.min(.04,(ts-last)/1000||0);last=ts;step(dt);draw();requestAnimationFrame(loop)};
 const boot=d=>{if(d&&d.n&&d.si>=0)begin(d.si,d.n);requestAnimationFrame(loop)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>mode==='play'||mode==='ask'?{si,n}:{});
